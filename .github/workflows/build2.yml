@@ -13,6 +13,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Fix py command
+        run: |
+          sudo ln -s $(which python3) /usr/local/bin/py
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
