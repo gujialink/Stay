@@ -26,11 +26,18 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-configuration-cache --stacktrace
+      - name: Build Release APK
+        run: ./gradlew :app:assembleRelease --no-configuration-cache --stacktrace
+
+      - name: Sign Release APK
+        run: |
+          keytool -genkeypair -v -keystore my.keystore -alias myalias -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=Stay"
+          for f in $(find app/build/outputs/apk -name "*.apk" ! -name "*unsigned*"); do
+            jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore my.keystore -storepass 123456 -keypass 123456 "$f" myalias
+          done
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: app-debug-apk
-          path: 'app/build/outputs/apk/**/*.apk'
+          name: app-release-apk
+          path: 'app/build/outputs/apk/**/release/*.apk'
