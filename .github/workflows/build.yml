@@ -33,4 +33,4 @@ jobs:
         if: success()
         with:
           name: app-debug-apk
-          path: 'app/build/outputs/apk/debug/*.apk'
+          path: 'app/build/outputs/apk/**/*.apk'
